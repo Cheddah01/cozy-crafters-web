@@ -1,5 +1,5 @@
-// Christmas theme: always on for the season. To turn it off, remove the
-// christmas.css / christmas.js tags from the pages (or delete this line below).
+// Christmas theme: OFF. No page loads it. To bring it back next season, add the
+// christmas.css / christmas.js tags to the pages again (see commit fa3734d).
 (function () {
   document.documentElement.classList.add('xmas');
 
