@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cancel auto-renew or update your card for a Cozy Crafters SMP rank." />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href="https://cozycrafters.net/manage.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#7cc4f5" />
+    <script>
+      try {
+        if (localStorage.getItem('cc-theme') === 'night') {
+          document.documentElement.classList.add('night');
+        }
+      } catch (error) {}
+    </script>
+    <title>Manage Auto-Renew | Cozy Crafters SMP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=20261231-auto-renew" />
+    <script src="./site-settings.js?v=20260908-goal-celebration"></script>
+    <script src="./server-status.js" defer></script>
+    <script src="./balloon-riders.js?v=20260908-pop" defer></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="night-veil"></div>
+      <div class="stars">
+        <i class="sf sf1"></i>
+        <i class="sf sf2"></i>
+      </div>
+      <div class="mc-sun"></div>
+      <div class="mc-moon"></div>
+      <div class="mc-cloud c1"></div>
+      <div class="mc-cloud c2"></div>
+      <div class="mc-cloud c3"></div>
+      <div class="mc-cloud c4"></div>
+      <div class="mc-cloud c5"></div>
+      <div class="mc-cloud c6"></div>
+      <div class="mc-cloud c7"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header site-header-status" aria-label="Site header">
+        <a class="brand" href="./index.html" aria-label="Cozy Crafters SMP home">
+          <span class="brand-mark">🍄</span>
+          <span>Cozy Crafters</span>
+        </a>
+        <div class="server-status" data-server-status data-state="loading" role="status" aria-live="polite">
+          <span class="server-status-dot" aria-hidden="true"></span>
+          <span data-server-status-text>Checking server…</span>
+        </div>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="./index.html">Home</a>
+          <a href="./join.html">Join</a>
+          <a href="./about.html">About</a>
+          <a href="./store.html">Store</a>
+          <a href="./tools.html">Tools</a>
+          <a href="./archive.html">Archive</a>
+          <a href="./timeline.html">Timeline</a>
+        </nav>
+        <button class="mode-toggle" type="button" aria-label="Toggle night mode" aria-pressed="false">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="checkout-result section-card" aria-labelledby="result-title">
+          <div class="checkout-result-inner">
+            <div class="checkout-result-mark" aria-hidden="true">🔁</div>
+            <p class="eyebrow">Cozy Crafters Store</p>
+            <h1 id="result-title">Manage Auto-Renew</h1>
+            <p class="lede">Cancel auto-renew or change your card on Stripe, which handles our payments.</p>
+
+            <div class="checkout-result-note">
+              <span class="checkout-result-note-icon" aria-hidden="true">✉️</span>
+              <div>
+                <h2>Sign in with your email</h2>
+                <p>Enter the email you used at checkout. Stripe sends you a sign-in link, and then you can cancel or update your card.</p>
+              </div>
+            </div>
+
+            <p class="checkout-result-footnote">Cancelling stops future charges. You keep the days you already paid for. One-time ranks never renew, so there is nothing to cancel. If you can’t sign in, or you pay for more than one player, <a href="./contact.html">contact us</a> and we’ll help.</p>
+
+            <div class="actions checkout-result-actions" aria-label="Next steps">
+              <a class="button button-primary" href="https://cozy-store-api.colbysthickey.workers.dev/manage">Manage on Stripe</a>
+              <a class="button button-secondary" href="./store.html">Return to Store</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="site-footer-server">Cozy Crafters SMP · Java Edition · play.cozycrafters.net</p>
+        <nav class="legal-links" aria-label="Store policies and support">
+          <a href="./terms.html">Terms of Sale</a>
+          <a href="./refund-policy.html">Refund Policy</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./contact.html">Contact / Support</a>
+        </nav>
+        <a class="footer-admin-link" href="./archive-admin.html?login=discord">Admin Login</a>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const rootEl = document.documentElement;
+        const modeToggle = document.querySelector('.mode-toggle');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        const syncTheme = () => {
+          const night = rootEl.classList.contains('night');
+          if (themeMeta) themeMeta.content = night ? '#142c52' : '#7cc4f5';
+          if (modeToggle) modeToggle.setAttribute('aria-pressed', String(night));
+        };
+
+        if (modeToggle) {
+          modeToggle.addEventListener('click', () => {
+            rootEl.classList.toggle('night');
+            try {
+              localStorage.setItem('cc-theme', rootEl.classList.contains('night') ? 'night' : 'day');
+            } catch (error) {}
+            syncTheme();
+          });
+        }
+
+        syncTheme();
+      })();
+    </script>
+  </body>
+</html>

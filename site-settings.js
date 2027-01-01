@@ -33,6 +33,7 @@
       storeEnabled: value.storeEnabled,
       supporterEnabled: value.supporterEnabled,
       patronEnabled: value.patronEnabled,
+      autoRenewEnabled: value.autoRenewEnabled === true,
       storeNotice: value.storeNotice.trim()
     });
   };

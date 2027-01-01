@@ -5451,9 +5451,29 @@ html.night .archive-remove-warning {
   gap: 0.8rem;
 }
 
+.duration-options:has([data-renew-option]:not([hidden])) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .duration-option {
   position: relative;
   cursor: pointer;
+}
+
+.duration-option[hidden] {
+  display: none;
+}
+
+.renew-terms {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.renew-terms strong {
+  color: var(--ink);
 }
 
 .duration-option input {
@@ -6501,6 +6521,10 @@ html.night .checkout-result-cancelled .checkout-result-mark {
   text-align: left;
 }
 
+.checkout-result-note[hidden] {
+  display: none;
+}
+
 .checkout-result-note-icon {
   display: grid;
   width: 2.7rem;
@@ -7010,7 +7034,8 @@ html.night .checkout-result-cancelled .checkout-result-mark {
     grid-template-columns: 1fr;
   }
 
-  .duration-options {
+  .duration-options,
+  .duration-options:has([data-renew-option]:not([hidden])) {
     grid-template-columns: 1fr;
   }
 

@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=20261101-perks-layout" />
-    <script src="./site-settings.js?v=20260908-goal-celebration"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261231-auto-renew" />
+    <script src="./site-settings.js?v=20261231-auto-renew"></script>
     <script src="./server-status.js" defer></script>
     <script src="./balloon-riders.js?v=20260908-pop" defer></script>
   </head>
@@ -81,7 +81,7 @@
           <div>
             <p class="eyebrow">Cozy Crafters Store</p>
             <h1 id="store-title">Support the Server</h1>
-            <p class="lede">Choose a rank and help keep Cozy Crafters growing. Select 30 or 90 days with one simple purchase and no automatic renewal.</p>
+            <p class="lede">Choose a rank and help keep Cozy Crafters growing. Choose 30 or 90 days of access.</p>
           </div>
           <aside class="store-assurance" aria-label="Purchase information">
             <div class="assurance-item">
@@ -135,7 +135,7 @@
               <span class="duration-card-title">Choose your duration</span>
             </legend>
             <p class="duration-card-description">Choose once for either rank. Your selection updates the prices below.</p>
-            <div class="duration-options">
+            <div class="duration-options" data-duration-options>
               <label class="duration-option">
                 <input type="radio" name="duration" value="30" data-duration-days="30" checked disabled />
                 <span class="duration-option-content">
@@ -156,6 +156,16 @@
                   </span>
                 </span>
               </label>
+              <label class="duration-option" data-renew-option hidden>
+                <input type="radio" name="duration" value="renew" data-duration-days="30" disabled />
+                <span class="duration-option-content">
+                  <span class="duration-option-icon" aria-hidden="true">🔁</span>
+                  <span>
+                    <strong>Auto-renew</strong>
+                    <small>Every 30 days, cancel any time</small>
+                  </span>
+                </span>
+              </label>
             </div>
           </fieldset>
 
@@ -172,6 +182,7 @@
               <p class="rank-description">A simple way to support the Cozy Crafters server and community.</p>
               <button class="rank-perks-trigger" type="button" data-perks-rank="supporter" aria-haspopup="dialog" aria-controls="rank-perks-dialog">View perks</button>
               <p class="rank-availability" data-rank-availability="supporter" hidden>Unavailable</p>
+              <p class="renew-terms" data-renew-terms hidden><strong>$7 USD every 30 days until you cancel.</strong> Cancel any time on the <a href="./manage.html">manage page</a>. Your first payment includes 3 extra days.</p>
               <button class="button button-secondary" type="submit" data-rank="supporter" data-default-label="Purchase Supporter — 30 days" disabled>Purchase Supporter — 30 days</button>
               <p class="stripe-redirect-note">Opens with <span class="stripe-wordmark">stripe</span></p>
             </article>
@@ -188,13 +199,15 @@
               <p class="rank-description">An extra-generous way to help support the Cozy Crafters server and community.</p>
               <button class="rank-perks-trigger" type="button" data-perks-rank="patron" aria-haspopup="dialog" aria-controls="rank-perks-dialog">View perks</button>
               <p class="rank-availability" data-rank-availability="patron" hidden>Unavailable</p>
+              <p class="renew-terms" data-renew-terms hidden><strong>$14 USD every 30 days until you cancel.</strong> Cancel any time on the <a href="./manage.html">manage page</a>. Your first payment includes 3 extra days.</p>
               <button class="button button-store" type="submit" data-rank="patron" data-default-label="Purchase Patron — 30 days" disabled>Purchase Patron — 30 days</button>
               <p class="stripe-redirect-note">Opens with <span class="stripe-wordmark">stripe</span></p>
             </article>
           </div>
 
           <p class="checkout-status" id="checkout-status" role="alert" aria-live="polite"></p>
-          <p class="stripe-note">Ranks do not renew automatically. Purchase another 30 or 90 days whenever you want to continue your access. Payments are securely processed by Stripe.</p>
+          <p class="stripe-note" data-purchase-note>Ranks do not renew automatically. Purchase another 30 or 90 days whenever you want to continue your access. Payments are securely processed by Stripe.</p>
+          <p class="store-tax-note" data-manage-note hidden>Already have auto-renew? <a href="./manage.html">Manage or cancel it</a>.</p>
           <p class="store-tax-note">Applicable taxes may be added at checkout where required.</p>
         </form>
 
@@ -295,9 +308,21 @@
               supporter: { display: '$24', full: '$24 USD' },
               patron: { display: '$48', full: '$48 USD' }
             }
+          },
+          renew: {
+            label: 'renews every 30 days',
+            adjective: '30-day',
+            kicker: 'Renews every 30 days',
+            term: 'Every 30 days until you cancel',
+            checkoutReady: true,
+            autoRenew: true,
+            prices: {
+              supporter: { display: '$7', full: '$7 USD' },
+              patron: { display: '$14', full: '$14 USD' }
+            }
           }
         };
-        let selectedDurationDays = 30;
+        let selectedOption = '30';
 
         const perkContent = {
           supporter: {
@@ -393,7 +418,7 @@
           trigger.addEventListener('click', () => {
             const rank = trigger.dataset.perksRank;
             const content = perkContent[rank];
-            const purchaseOption = purchaseOptions[selectedDurationDays];
+            const purchaseOption = purchaseOptions[selectedOption];
             if (!content || !perksDialog) return;
 
             perksIcon.textContent = content.icon;
@@ -454,7 +479,7 @@
             const price = document.createElement('strong');
             price.textContent = purchaseOption.prices[rank].full;
             const term = document.createElement('span');
-            term.textContent = `${purchaseOption.adjective} access · One-time purchase`;
+            term.textContent = purchaseOption.term || `${purchaseOption.adjective} access · One-time purchase`;
             perksTerm.replaceChildren(price, term);
 
             if (content.note) {
@@ -499,6 +524,11 @@
         const rankAvailabilityLabels = Object.fromEntries(
           Array.from(document.querySelectorAll('[data-rank-availability]')).map((label) => [label.dataset.rankAvailability, label])
         );
+        const renewOption = document.querySelector('[data-renew-option]');
+        const renewTerms = Array.from(document.querySelectorAll('[data-renew-terms]'));
+        const manageNote = document.querySelector('[data-manage-note]');
+        const purchaseNote = document.querySelector('[data-purchase-note]');
+        const oneTimeNote = purchaseNote.textContent;
         const rankAvailability = { supporter: true, patron: true };
         let storeSettingsResolved = false;
         let storeEnabled = true;
@@ -528,7 +558,7 @@
         const syncStoreControls = (activeButton = null) => {
           const settingsLoading = !storeSettingsResolved;
           const controlsLocked = settingsLoading || checkoutPending || !storeEnabled;
-          const durationCheckoutReady = purchaseOptions[selectedDurationDays].checkoutReady;
+          const durationCheckoutReady = purchaseOptions[selectedOption].checkoutReady;
 
           form.dataset.storeState = settingsLoading ? 'loading' : storeEnabled ? 'ready' : 'unavailable';
           form.setAttribute('aria-busy', String(settingsLoading || checkoutPending));
@@ -562,7 +592,15 @@
         };
 
         const syncDurationDisplay = () => {
-          const purchaseOption = purchaseOptions[selectedDurationDays];
+          const purchaseOption = purchaseOptions[selectedOption];
+          const autoRenew = purchaseOption.autoRenew === true;
+
+          renewTerms.forEach((terms) => {
+            terms.hidden = !autoRenew;
+          });
+          purchaseNote.textContent = autoRenew
+            ? 'You will be charged every 30 days until you cancel. You keep the days you already paid for. Payments are securely processed by Stripe.'
+            : oneTimeNote;
 
           allowedRanks.forEach((rank) => {
             const rankName = rank === 'patron' ? 'Patron' : 'Supporter';
@@ -570,12 +608,14 @@
               rankPriceElements[rank].textContent = purchaseOption.prices[rank].display;
             }
             if (rankDurationLabels[rank]) {
-              rankDurationLabels[rank].textContent = `${purchaseOption.adjective} rank`;
+              rankDurationLabels[rank].textContent = purchaseOption.kicker || `${purchaseOption.adjective} rank`;
             }
 
             const purchaseButton = purchaseButtons.find((button) => button.dataset.rank === rank);
             if (purchaseButton) {
-              purchaseButton.dataset.defaultLabel = `Purchase ${rankName} — ${purchaseOption.label}`;
+              purchaseButton.dataset.defaultLabel = autoRenew
+                ? `Start ${rankName} — ${purchaseOption.prices[rank].display} every 30 days`
+                : `Purchase ${rankName} — ${purchaseOption.label}`;
             }
           });
 
@@ -589,6 +629,8 @@
             storeEnabled = settings.storeEnabled;
             rankAvailability.supporter = settings.supporterEnabled;
             rankAvailability.patron = settings.patronEnabled;
+            if (renewOption) renewOption.hidden = !settings.autoRenewEnabled;
+            if (manageNote) manageNote.hidden = !settings.autoRenewEnabled;
 
             if (!storeEnabled) {
               showStoreNotice(
@@ -626,10 +668,9 @@
         durationInputs.forEach((input) => {
           input.addEventListener('change', () => {
             if (!input.checked) return;
-            const durationDays = Number(input.value);
-            if (!purchaseOptions[durationDays]) return;
+            if (!purchaseOptions[input.value]) return;
 
-            selectedDurationDays = durationDays;
+            selectedOption = input.value;
             syncDurationDisplay();
             showStatus('');
           });
@@ -687,7 +728,12 @@
               headers: {
                 'Content-Type': 'application/json'
               },
-              body: JSON.stringify({ username, rank, durationDays: selectedDurationDays })
+              body: JSON.stringify({
+                username,
+                rank,
+                durationDays: Number(selectedOption) || 30,
+                autoRenew: purchaseOptions[selectedOption].autoRenew === true
+              })
             });
 
             let result = null;

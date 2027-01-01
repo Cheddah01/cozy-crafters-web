@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=20260908-pop" />
+    <link rel="stylesheet" href="./styles.css?v=20261231-auto-renew" />
     <script src="./site-settings.js?v=20260908-goal-celebration"></script>
     <script src="./server-status.js" defer></script>
     <script src="./balloon-riders.js?v=20260908-pop" defer></script>
@@ -87,6 +87,14 @@
               </div>
             </div>
 
+            <div class="checkout-result-note" data-renew-note hidden>
+              <span class="checkout-result-note-icon" aria-hidden="true">🔁</span>
+              <div>
+                <h2>Auto-renew is on</h2>
+                <p>Your rank renews every 30 days until you cancel. You can <a href="./manage.html">manage or cancel it</a> any time.</p>
+              </div>
+            </div>
+
             <p class="checkout-result-footnote">Reaching this page does not by itself mean the rank has already been granted in-game. Delivery is complete once the server finishes processing the confirmed payment.</p>
 
             <div class="actions checkout-result-actions" aria-label="Next steps">
@@ -132,6 +140,10 @@
         }
 
         syncTheme();
+
+        if (new URLSearchParams(window.location.search).get('renew') === '1') {
+          document.querySelector('[data-renew-note]').hidden = false;
+        }
       })();
     </script>
   </body>
